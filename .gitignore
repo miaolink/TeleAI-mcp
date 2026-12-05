@@ -1,0 +1,12 @@
+bin/
+*.exe
+
+# ????
+bin/
+*.exe
+*.out
+
+# ???
+.idea/
+.vscode/
+.DS_Store
