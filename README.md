@@ -29,6 +29,10 @@ API Key **不内置在代码中**，必须通过 MCP 客户端配置的 `env` �
 go build -o bin/xing-mcp.exe ./cmd/xing-mcp
 ```
 
+## 下载
+
+免安装单文件可执行程序见 [Releases](https://github.com/miaolink/Xing-mcp/releases)（`xing-mcp.exe`，Windows）。下载后按下方接入示例配置即可，API Key 通过 `env` 传入。
+
 ## 接入 Cursor
 
 `~/.cursor/mcp.json`（Windows：`%USERPROFILE%\.cursor\mcp.json`）：
