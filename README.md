@@ -1,6 +1,6 @@
-﻿# Xing-mcp
+﻿# TeleAI-mcp
 
-基于 [mark3labs/mcp-go](https://github.com/mark3labs/mcp-go) 的 MCP 服务器，封装天翼星辰 MaaS 的生成与解析能力，供 Cursor / Codex 等 MCP 客户端直接调用。异步任务（生图/生视频/文档解析）采用「提交 + 查询」两个工具的模式：提交立即返回任务 ID，查询单独调用，长任务不会被单次工具调用卡死。
+TeleAI MCP server（亦作 Xing-mcp）——封装天翼星辰 MaaS 的 MCP 服务器，供 Cursor / Codex 等 MCP 客户端直接调用：文生图（Xing-Image2.0）、视频生成（Xing-Video2.0）、文档解析（TeleOCR-Parse）、字段抽取（TeleOCR-KIE）。异步任务（生图/生视频/文档解析）采用「提交 + 查询」两个工具的模式：提交立即返回任务 ID，查询单独调用，长任务不会被单次工具调用卡死。
 
 - `generate_images`：提交文生图（Xing-Image2.0，task_id=10001）→ 返回 `request_id`
 - `get_image_result`：用 `request_id` 查询图片结果 → 返回 `image_urls` 或 `processing=true`
@@ -31,7 +31,7 @@ go build -o bin/xing-mcp.exe ./cmd/xing-mcp
 
 ## 下载
 
-免安装单文件可执行程序见 [Releases](https://github.com/miaolink/Xing-mcp/releases)（`xing-mcp.exe`，Windows）。下载后按下方接入示例配置即可，API Key 通过 `env` 传入。
+免安装单文件可执行程序见 [Releases](https://github.com/miaolink/TeleAI-mcp/releases)（`xing-mcp.exe`，Windows）。下载后按下方接入示例配置即可，API Key 通过 `env` 传入。
 
 ## 接入 Cursor
 
@@ -40,7 +40,7 @@ go build -o bin/xing-mcp.exe ./cmd/xing-mcp
 ```json
 {
   "mcpServers": {
-    "xing-mcp": {
+    "teleai-mcp": {
       "command": "d:\\allinpol\\TeleAI-mcp\\bin\\xing-mcp.exe",
       "disabled": false,
       "env": {
@@ -56,10 +56,10 @@ go build -o bin/xing-mcp.exe ./cmd/xing-mcp
 Codex 读取 `~/.codex/config.toml`（Windows：`%USERPROFILE%\.codex\config.toml`），stdio 方式注册：
 
 ```toml
-[mcp_servers.xing-mcp]
+[mcp_servers.teleai-mcp]
 command = "d:\\allinpol\\TeleAI-mcp\\bin\\xing-mcp.exe"
 
-[mcp_servers.xing-mcp.env]
+[mcp_servers.teleai-mcp.env]
 TELEAI_API_KEY = "<你的天翼 API Key>"
 ```
 
