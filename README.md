@@ -145,3 +145,7 @@ TELEAI_API_KEY = "<你的天翼 API Key>"
 ## 轮询建议
 
 图片生成通常数十秒，文档解析数十秒至数分钟，视频需要数分钟。调用方应循环调用查询工具，直到拿到结果或返回错误。签名链接有效期 7200 秒，拿到后请尽快下载转存。
+
+## AI 使用指南（Skill）
+
+随仓库附带技能 [`skills/teleai-mcp/SKILL.md`](skills/teleai-mcp/SKILL.md)：告诉 AI 何时调用哪个工具、如何轮询、错误如何处理。可直接复制到 `~/.agents/skills/` 使用。
