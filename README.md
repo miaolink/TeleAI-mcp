@@ -26,12 +26,12 @@ API Key **不内置在代码中**，必须通过 MCP 客户端配置的 `env` �
 ## 构建
 
 ```bash
-go build -o bin/xing-mcp.exe ./cmd/xing-mcp
+go build -o bin/teleai-mcp.exe ./cmd/teleai-mcp
 ```
 
 ## 下载
 
-免安装单文件可执行程序见 [Releases](https://github.com/miaolink/TeleAI-mcp/releases)（`xing-mcp.exe`，Windows）。下载后按下方接入示例配置即可，API Key 通过 `env` 传入。
+免安装单文件可执行程序见 [Releases](https://github.com/miaolink/TeleAI-mcp/releases)（`teleai-mcp.exe`，Windows）。下载后按下方接入示例配置即可，API Key 通过 `env` 传入。
 
 ## 接入 Cursor
 
@@ -41,7 +41,7 @@ go build -o bin/xing-mcp.exe ./cmd/xing-mcp
 {
   "mcpServers": {
     "teleai-mcp": {
-      "command": "d:\\allinpol\\TeleAI-mcp\\bin\\xing-mcp.exe",
+      "command": "d:\\allinpol\\TeleAI-mcp\\bin\\teleai-mcp.exe",
       "disabled": false,
       "env": {
         "TELEAI_API_KEY": "<你的天翼 API Key>"
@@ -57,7 +57,7 @@ Codex 读取 `~/.codex/config.toml`（Windows：`%USERPROFILE%\.codex\config.tom
 
 ```toml
 [mcp_servers.teleai-mcp]
-command = "d:\\allinpol\\TeleAI-mcp\\bin\\xing-mcp.exe"
+command = "d:\\allinpol\\TeleAI-mcp\\bin\\teleai-mcp.exe"
 
 [mcp_servers.teleai-mcp.env]
 TELEAI_API_KEY = "<你的天翼 API Key>"
@@ -149,3 +149,4 @@ TELEAI_API_KEY = "<你的天翼 API Key>"
 ## AI 使用指南（Skill）
 
 随仓库附带技能 [`skills/teleai-mcp/SKILL.md`](skills/teleai-mcp/SKILL.md)：告诉 AI 何时调用哪个工具、如何轮询、错误如何处理。可直接复制到 `~/.agents/skills/` 使用。
+

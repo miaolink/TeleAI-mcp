@@ -7,7 +7,7 @@ version: "1.0"
 
 # TeleAI-mcp 使用指南
 
-Xing-mcp（仓库 TeleAI-mcp）封装天翼星辰 MaaS 的 4 项能力，共 7 个 MCP 工具。异步任务采用「提交 + 查询」模式：**提交工具立即返回任务 ID，查询工具单独调用直到完成**。API Key 由 MCP 客户端配置的 `env.TELEAI_API_KEY` 传入，代码内不内置。
+Xing-mcp（仓库 TeleAI-mcp）封装天翼星辰 MaaS 的 4 项能力，共 7 个 MCP 工具。异步任务采用「提交 + 查询」模式：**提交工具立即返回任务 ID，查询工具单独调用直到完成**。API Key 由 MCP 客户端配置的 `env.TELEAI_API_KEY` 传入，代码内不内置。Codex 配置中该 MCP 服务器名为 `teleai-mcp`（见 config.toml 的 `[mcp_servers.teleai-mcp]`），工具前缀为 `mcp__teleai-mcp__*`。
 
 ## 工具总览
 
