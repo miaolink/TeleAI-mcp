@@ -17,7 +17,7 @@ import (
 // generate_images / generate_video 提交后立即返回 request_id / task_id，
 // get_image_result / get_video_result 查询结果（可反复调用直到完成）。
 func New(cfg config.Config) *server.MCPServer {
-	srv := server.NewMCPServer("Xing-mcp", "1.0.0",
+	srv := server.NewMCPServer("TeleAI-mcp", "1.0.0",
 		server.WithToolCapabilities(true),
 	)
 	client := teleai.New(cfg)
